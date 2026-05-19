@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assessment</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .question-box {
+            margin-bottom: 25px;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* hide radio button */
+        input[type="radio"] {
+            display: none;
+        }
+
+        label {
+            display: block;
+            margin: 6px 0;
+            cursor: pointer;
+        }
+
+        /* NORMAL OPTION (no box) */
+        .option-text {
+            display: block;
+            padding: 6px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        /* 🔥 HOVER ONLY (your requirement) */
+        label:hover .option-text {
+            border: 2px solid #007bff;
+            background-color: #f0f8ff;
+            border-radius: 6px;
+        }
+
+        /* SELECTED OPTION */
+        input[type="radio"]:checked + .option-text {
+            border: 2px solid #28a745;
+            background-color: #e8ffe8;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>{{ department }} Assessment</h1>
+
+<form method="post" action="/result/">
+    {% csrf_token %}
+
+    <input type="hidden" name="student_name" value="{{ student_name }}">
+    <input type="hidden" name="trainer_name" value="{{ trainer_name }}">
+    <input type="hidden" name="department" value="{{ department }}">
+
+    {% for q in questions %}
+
+    <div class="question-box">
+
+        <h3>{{ forloop.counter }}. {{ q.question_text }}</h3>
+
+        <label>
+            <input type="radio" name="{{ q.id }}" value="{{ q.option_a }}">
+            <span class="option-text">{{ q.option_a }}</span>
+        </label>
+
+        <label>
+            <input type="radio" name="{{ q.id }}" value="{{ q.option_b }}">
+            <span class="option-text">{{ q.option_b }}</span>
+        </label>
+
+        <label>
+            <input type="radio" name="{{ q.id }}" value="{{ q.option_c }}">
+            <span class="option-text">{{ q.option_c }}</span>
+        </label>
+
+        <label>
+            <input type="radio" name="{{ q.id }}" value="{{ q.option_d }}">
+            <span class="option-text">{{ q.option_d }}</span>
+        </label>
+
+    </div>
+
+    {% endfor %}
+
+    <button type="submit">Submit Assessment</button>
+</form>
+
+</body>
+</html>
